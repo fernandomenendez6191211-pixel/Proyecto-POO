@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>pe.edu.utp.poo</groupId>
+        <artifactId>adaptive-system</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>plugins-java</artifactId>
+    <name>plugins-java - Euler y Verlet</name>
+    <description>Dos implementaciones Java del contrato PhysicsIntegrator.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>pe.edu.utp.poo</groupId>
+            <artifactId>plugin-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>
