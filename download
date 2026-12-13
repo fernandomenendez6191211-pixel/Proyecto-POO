@@ -1,0 +1,17 @@
+# Compilacion
+target/
+*.class
+# Credenciales: nunca subir
+.env
+# Base H2 local y salidas
+data/
+*.mv.db
+*.trace.db
+docs/doxygen/
+# IDE
+nbproject/private/
+nb-configuration.xml
+.idea/
+*.iml
+.vscode/
+.DS_Store
