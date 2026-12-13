@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>pe.edu.utp.poo</groupId>
+        <artifactId>adaptive-system</artifactId>
+        <version>1.0.0</version>
+    </parent>
+    <artifactId>persistence</artifactId>
+    <name>persistence - JDBC</name>
+    <description>CRUD JDBC de escenarios, ejecuciones y eventos de adaptacion (H2 embebido o MySQL).</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>pe.edu.utp.poo</groupId>
+            <artifactId>domain</artifactId>
+        </dependency>
+        <!-- Base embebida por defecto: funciona sin instalar nada -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+        </dependency>
+        <!-- MySQL opcional: se activa poniendo DB_URL=jdbc:mysql://... en .env -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- El esquema vive en db/schema.sql (raiz) y se empaqueta en el classpath -->
+            <resource>
+                <directory>${project.basedir}/../db</directory>
+                <targetPath>db</targetPath>
+                <includes>
+                    <include>schema.sql</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
+</project>
